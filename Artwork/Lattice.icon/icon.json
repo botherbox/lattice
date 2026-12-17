@@ -1,0 +1,111 @@
+{
+  "fill" : {
+    "linear-gradient" : [
+      "srgb:0.86275,0.15686,0.25490,1.00000",
+      "srgb:1.00000,0.80392,0.21569,1.00000"
+    ],
+    "orientation" : {
+      "start" : {
+        "x" : 0.0,
+        "y" : 1.0
+      },
+      "stop" : {
+        "x" : 1.0,
+        "y" : 0.0
+      }
+    }
+  },
+  "fill-specializations" : [
+    {
+      "appearance" : "dark",
+      "value" : {
+        "linear-gradient" : [
+          "srgb:0.19,0.16,0.18,1.00000",
+          "srgb:0.09,0.08,0.10,1.00000"
+        ],
+        "orientation" : {
+          "start" : {
+            "x" : 0.5,
+            "y" : 0.0
+          },
+          "stop" : {
+            "x" : 0.5,
+            "y" : 1.0
+          }
+        }
+      }
+    }
+  ],
+  "groups" : [
+    {
+      "layers" : [
+        {
+          "fill-specializations" : [
+            {
+              "appearance" : "dark",
+              "value" : {
+                "solid" : "srgb:1.00000,0.80392,0.21569,1.00000"
+              }
+            }
+          ],
+          "glass" : true,
+          "image-name" : "03-arrow.png",
+          "name" : "arrow"
+        },
+        {
+          "fill-specializations" : [
+            {
+              "appearance" : "dark",
+              "value" : {
+                "linear-gradient" : [
+                  "srgb:0.97255,0.36078,0.19608,1.00000",
+                  "srgb:0.98824,0.58824,0.13725,1.00000"
+                ],
+                "orientation" : {
+                  "start" : {
+                    "x" : 0.0,
+                    "y" : 1.0
+                  },
+                  "stop" : {
+                    "x" : 1.0,
+                    "y" : 0.0
+                  }
+                }
+              }
+            }
+          ],
+          "glass" : true,
+          "image-name" : "02-tiles.png",
+          "name" : "tiles"
+        }
+      ],
+      "shadow" : {
+        "kind" : "neutral",
+        "opacity" : 0.45
+      },
+      "specular" : true
+    },
+    {
+      "hidden-specializations" : [
+        {
+          "appearance" : "dark",
+          "value" : true
+        },
+        {
+          "appearance" : "tinted",
+          "value" : true
+        }
+      ],
+      "layers" : [
+        {
+          "glass" : false,
+          "image-name" : "01-background.png",
+          "name" : "background"
+        }
+      ]
+    }
+  ],
+  "supported-platforms" : {
+    "squares" : "shared"
+  }
+}

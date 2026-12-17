@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<plist version="1.0"><dict>
+<key>CFBundleIdentifier</key><string>local.ke.Lattice</string>
+<key>CFBundleName</key><string>Lattice</string>
+<key>CFBundleExecutable</key><string>Lattice</string>
+<key>CFBundleVersion</key><string>3</string>
+<key>CFBundleShortVersionString</key><string>0.1.0</string>
+<key>CFBundleAllowMixedLocalizations</key><true/>
+<key>CFBundleDevelopmentRegion</key><string>zh-Hans</string>
+<key>CFBundleLocalizations</key><array><string>zh-Hans</string><string>zh-Hant</string><string>en</string></array>
+<key>CFBundleIconFile</key><string>Lattice.icns</string>
+<key>CFBundleIconName</key><string>Lattice</string>
+<key>CFBundlePackageType</key><string>APPL</string>
+<key>LSMinimumSystemVersion</key><string>26.0</string>
+<key>NSHighResolutionCapable</key><true/>
+</dict></plist>
