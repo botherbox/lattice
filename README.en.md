@@ -21,15 +21,13 @@
 
 ## Features
 
-- **Auto-fill layout**: your apps form one ordered list and pages are just slices of it. Create a folder, hide or remove an app, and everything behind it slides forward across pages — no gaps left behind.
-- **Native paged grid**: 7×5 by default, adjustable from 4–12 columns and 3–8 rows; trackpad and scroll-wheel page snapping, plus a vertical A–Z / `#` pinyin index view.
-- **Folders and batch organizing**: drag onto an icon to create a folder, drag in and out, right-click to dissolve in place. Hold `Option` for jiggle multi-select across pages and drag the whole selection at once. One-click grouping for system apps, and layout snapshots (original layout plus up to 3 saved schemes).
-- **Instant search**: Chinese names, full pinyin, pinyin initials, English names, and bundle IDs, with proper IME composition support.
-- **Custom global hotkey**: `⌃⌥L` by default; record any key combination or `F1–F20` in Settings. Clicking the Dock icon toggles Lattice too.
-- **Feels like part of macOS**: menu bar hides while Lattice is open, the Dock stays visible and politely steps aside when a folder expands, and there is no extra menu-bar icon.
-- **Lightweight**: native Swift 6 with AppKit/SwiftUI and zero third-party dependencies; views and icon caches are released two seconds after closing.
-- **Private by design**: no network access, no analytics, no Accessibility or Screen Recording permission. Layout data stays in `~/Library/Application Support/Lattice/`, written atomically with the last 20 backups kept.
-- **Liquid Glass icon**: layered Icon Composer artwork with light, dark, tinted, and clear appearances.
+- **Classic grid + A–Z view**: 7×5 paged grid by default (customizable 4–12 columns, 3–8 rows) with smooth trackpad and scroll-wheel paging, plus a vertical A–Z / `#` grouped view.
+- **Automatic cross-page reflow**: create a folder, hide, or uninstall an app and icons on following pages automatically slide forward — no scattered empty slots left behind.
+- **Option-key multi-select & batch drag**: hold `Option` to jiggle-select apps across pages, then drag them together into a folder, onto any icon to form a new folder, or straight to the very front/end. Right-click any folder to dissolve it in place.
+- **One-click system grouping & snapshots**: organize built-in macOS apps into folders in one click; Lattice keeps your original layout and lets you save up to 3 extra layouts to switch back anytime.
+- **Type-to-search with Pinyin**: start typing immediately to match English names, Chinese names, full Pinyin (`weixin`), or initials (`xtsz`), and press Return to launch.
+- **Native feel & custom hotkey**: toggle with `⌃⌥L` (record any custom shortcut or `F1–F20` in Settings) or by clicking the Dock icon. The menu bar hides while open, the Dock slides away when expanding a folder, and no extra menu-bar icon is left behind.
+- **Fast, offline, zero permissions**: pure native Swift under 3 MB with zero dependencies — no network access, no analytics, no Accessibility or Screen Recording permissions, and low idle memory.
 
 ## Install
 
@@ -48,7 +46,7 @@ Or remove the quarantine flag in Terminal:
 xattr -dr com.apple.quarantine /Applications/Lattice.app
 ```
 
-Every release includes a SHA256 checksum and is built publicly by GitHub Actions from this repository's source. If you prefer, build it yourself:
+Every release includes a SHA256 checksum and is built publicly by GitHub Actions from this repository's source; you can also build it from source below.
 
 ### Homebrew
 
@@ -72,7 +70,7 @@ open dist/0.1.0/Lattice.app
 
 ## Data
 
-Layout and snapshots live in `~/Library/Application Support/Lattice/` (`layout.json`, `snapshots.json`), written atomically with the last 20 backups retained.
+Layout and snapshots stay locally in `~/Library/Application Support/Lattice/` (`layout.json` and `snapshots.json`), keeping the last 20 backups with automatic fallback if a file is corrupted.
 
 ## License
 
