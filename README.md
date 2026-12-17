@@ -54,7 +54,7 @@ xattr -dr com.apple.quarantine /Applications/Lattice.app
 
 ```sh
 brew tap botherbox/tap
-brew install --cask lattice
+brew install --cask botherbox/tap/lattice
 ```
 
 ### 从源码构建

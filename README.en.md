@@ -54,7 +54,7 @@ Every release includes a SHA256 checksum and is built publicly by GitHub Actions
 
 ```sh
 brew tap botherbox/tap
-brew install --cask lattice
+brew install --cask botherbox/tap/lattice
 ```
 
 ### Build from source

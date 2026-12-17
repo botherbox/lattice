@@ -4,7 +4,7 @@
 # `botherbox/homebrew-tap`, at path `Casks/lattice.rb`.
 # Users then install with:
 #   brew tap botherbox/tap
-#   brew install --cask lattice
+#   brew install --cask botherbox/tap/lattice
 #
 # For each new release, update `version` and `sha256`
 # (the checksum is published next to the zip on the GitHub Release).
