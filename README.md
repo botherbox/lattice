@@ -2,6 +2,10 @@
 
 面向 Apple 芯片的原生 macOS 分页应用启动器，使用 Swift 6、AppKit、SwiftUI 与 SwiftPM 从零构建。最低部署版本 macOS 26，零第三方依赖，不联网，无需辅助功能或录屏权限。
 
+## 效果演示
+
+![Lattice 实机演示（打开 → 翻页 → 建文件夹与跨页自动补位 → 拼音搜索）](Artwork/demo.gif)
+
 ## 核心特性
 
 - **原生分页网格与竖向字母分组**：默认 7×5 分页网格（设置中可调 4–12 列、3–8 行），支持触控板/滚轮吸附翻页与竖向 A–Z / `#` 拼音字母分组视图。
@@ -21,6 +25,7 @@
 ├── Package.swift                  # SwiftPM 清单（Engine / Launch / EngineTests）
 ├── Info.plist                     # Bundle 元信息、版本 0.1.0、Liquid Glass 图标配置
 ├── Artwork/
+│   ├── demo.gif                   # 实机功能演示动图
 │   └── Lattice.icon/              # Icon Composer 分层 Liquid Glass 图标与素材
 ├── Sources/
 │   ├── Engine/                    # 纯逻辑引擎（布局、拖拽几何、搜索、分组、快照、原子存储）
