@@ -6,7 +6,8 @@ mkdir -p "$CLANG_MODULE_CACHE_PATH"
 swift test --disable-sandbox --cache-path "$PWD/.build/swiftpm"
 args=(--disable-sandbox --cache-path "$PWD/.build/swiftpm" -c release)
 swift build "${args[@]}"
-bundle=dist/0.1.0/Lattice.app
+version=$(/usr/libexec/PlistBuddy -c "Print :CFBundleShortVersionString" Info.plist)
+bundle="dist/${version}/Lattice.app"
 app="$bundle/Contents"
 mkdir -p "$app/MacOS" "$app/Resources"
 xcrun actool Artwork/Lattice.icon \

@@ -1,0 +1,61 @@
+name: Release
+
+# Push a tag like v0.1.0 to build Lattice.app from source and publish a
+# GitHub Release with the zip and its SHA256 checksum attached.
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: macos-26
+    steps:
+      - uses: actions/checkout@v4
+      - name: Show toolchain
+        run: |
+          sw_vers
+          xcodebuild -version
+          swift --version
+      - name: Test and build
+        run: bash build.sh
+      - name: Package
+        id: package
+        run: |
+          version="${GITHUB_REF_NAME#v}"
+          app="dist/${version}/Lattice.app"
+          if [ ! -d "$app" ]; then
+            echo "Expected $app — check that Info.plist CFBundleShortVersionString matches the tag."
+            ls -R dist || true
+            exit 1
+          fi
+          zip="Lattice-${version}.zip"
+          ditto -c -k --keepParent "$app" "$zip"
+          shasum -a 256 "$zip" > "${zip}.sha256"
+          cat "${zip}.sha256"
+          echo "zip=$zip" >> "$GITHUB_OUTPUT"
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          notes=$(cat <<'EOF'
+          ## 安装 / Install
+
+          下载 `Lattice-*.zip`，解压后把 `Lattice.app` 拖进「应用程序」。
+          Download the zip, unzip, and move `Lattice.app` to Applications.
+
+          Lattice 尚未经过 Apple 公证。第一次打开被拦截时：双击后点「完成」，再到「系统设置 → 隐私与安全性 → 安全性」点「仍要打开」。
+          Lattice is not notarized yet. On first launch, click **Done**, then **System Settings → Privacy & Security → Open Anyway**.
+
+          也可以用终端：`xattr -dr com.apple.quarantine /Applications/Lattice.app`
+
+          系统要求：Apple 芯片，macOS 26+。Requires Apple silicon and macOS 26+.
+          EOF
+          )
+          gh release create "$GITHUB_REF_NAME" \
+            "${{ steps.package.outputs.zip }}" \
+            "${{ steps.package.outputs.zip }}.sha256" \
+            --title "Lattice $GITHUB_REF_NAME" \
+            --notes "$notes"
